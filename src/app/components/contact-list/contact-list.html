@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+
+    <div class="d-flex align-items-center gap-2">
+
+        <button class="btn btn-light btn-sm icon-btn  d-none d-lg-inline-flex" (click)="toggleSidebar()">
+
+            <i class="bi" [ngClass]="isSidebarOpen
+          ? 'bi-layout-sidebar'
+          : 'bi-layout-sidebar-inset'">
+            </i>
+
+        </button>
+
+        <h6 *ngIf="isSidebarOpen" class="mb-0 fw-semibold">
+            Contacts
+        </h6>
+
+    </div>
+
+</div>
+
+<div *ngIf="isSidebarOpen" class="p-3 border-bottom">
+
+    <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search..." />
+
+        <span class="input-group-text">
+            <i class="bi bi-search"></i>
+        </span>
+    </div>
+
+</div>
+
+<div class="p-2">
+
+    <div *ngFor="let con of contacts()" (click)="select(con)"
+        class="contact-item d-flex align-items-center justify-content-between p-2 rounded mb-2"
+        [class.active]="selected()?.id === con.id">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <!-- AVATAR -->
+            <div class="avatar-wrapper position-relative">
+
+                <img [src]="con.avatar" class="rounded-2 object-fit-cover" width="40" height="40" />
+
+                <span class="status-dot position-absolute" [ngClass]="{
+                'bg-success': +con.id % 3 === 0,
+                'bg-warning': +con.id % 3 === 1,
+                'bg-danger': +con.id % 3 === 2
+              }">
+                </span>
+
+            </div>
+
+            <div *ngIf="isSidebarOpen">
+
+                <div class="fw-semibold small">
+                    {{ con.first_name }} {{ con.last_name }}
+                </div>
+
+                <small class="text-muted">
+                    {{ con.designation }}
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div *ngIf="isSidebarOpen" class="d-flex gap-1">
+
+            <button class="btn btn-light btn-sm icon-btn">
+                <i class="bi bi-chat-dots"></i>
+            </button>
+
+            <button class="btn btn-light btn-sm icon-btn">
+                <i class="bi bi-telephone"></i>
+            </button>
+
+            <button class="btn btn-light btn-sm icon-btn">
+                <i class="bi bi-three-dots"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

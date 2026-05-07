@@ -1,0 +1,56 @@
+<!-- <div class="container-fluid vh-100">
+  <div class="row h-100">
+    
+    <div class="col-4 border-end p-0">
+      <app-contact-list></app-contact-list>
+    </div>
+
+    <div class="col-8 p-0">
+      <app-contact-details></app-contact-details>
+    </div>
+
+  </div>
+</div> -->
+
+
+
+<!-- <div class="row h-100">
+
+  <div [class]="isSidebarOpen ? 'col-md-4 col-12 col-lg-2 border-end p-0' : 'col-md-4 border-end p-0'">
+
+    <app-contact-list [isSidebarOpen]="isSidebarOpen" (sidebarToggle)="isSidebarOpen = $event">
+    </app-contact-list>
+
+  </div>
+
+  <div [class]="isSidebarOpen ? 'col-8 p-0' : 'col p-0'">
+    <app-contact-details></app-contact-details>
+  </div>
+
+</div> -->
+
+<div class="container-fluid h-100">
+
+  <div class="row h-100">
+
+    <div class="border-end p-0 sidebar" [ngClass]="{
+        'col-1': !isSidebarOpen,
+        'col-12 col-md-4': isSidebarOpen
+      }">
+
+      <app-contact-list [isSidebarOpen]="isSidebarOpen" (sidebarToggle)="isSidebarOpen = $event">
+      </app-contact-list>
+
+    </div>
+
+    <div class="p-0" [ngClass]="{
+        'col-11': !isSidebarOpen,
+        'col-12 col-md-8': isSidebarOpen
+      }">
+
+      <app-contact-details></app-contact-details>
+
+    </div>
+
+  </div>
+</div>

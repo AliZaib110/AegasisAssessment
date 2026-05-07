@@ -1,0 +1,37 @@
+.contacts-panel {
+    background: #f7f8fa;
+}
+
+/* contact item */
+.contact-item {
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+        background: #eef1f5;
+    }
+
+    &.active {
+        background: #e9ecff;
+    }
+}
+
+/* status dot */
+.status-dot {
+    width: 6px;
+    height: 6px;
+    bottom: 0;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* buttons */
+.icon-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

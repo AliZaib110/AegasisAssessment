@@ -1,0 +1,43 @@
+.details-panel {
+    background: #ffffff;
+}
+
+/* left labels */
+.label {
+    width: 100px;
+    font-size: 12px;
+    color: #8a8fa3;
+}
+
+/* right values */
+.value {
+    flex: 1;
+    font-size: 13px;
+    color: #2f2f2f;
+}
+
+/* icon buttons */
+/* .icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  i {
+    font-size: 14px;
+  }
+}
